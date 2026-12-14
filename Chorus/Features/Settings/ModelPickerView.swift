@@ -24,8 +24,8 @@ struct ModelPickerView: View {
                         onSelect(model.id)
                         dismiss()
                     } label: {
-                        HStack(spacing: 12) {
-                            VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 16) {
+                            VStack(alignment: .leading, spacing: 4) {
                                 Text(model.displayName)
                                     .foregroundStyle(.primary)
                                 if model.displayName != model.id {

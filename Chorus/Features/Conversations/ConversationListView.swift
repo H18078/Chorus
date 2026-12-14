@@ -33,6 +33,12 @@ struct ConversationListView: View {
                     }
                 }
 
+                if !conversations.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        EditButton()
+                    }
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: createConversation) {
                         Label("新对话", systemImage: "square.and.pencil")

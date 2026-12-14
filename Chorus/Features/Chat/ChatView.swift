@@ -74,7 +74,7 @@ struct ChatView: View {
     private var messageList: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 18) {
+                LazyVStack(alignment: .leading, spacing: 16) {
                     ForEach(viewModel.messages, id: \.id) { message in
                         MessageRow(message: message, onRetry: retryAction(for: message))
                             .id(message.id)

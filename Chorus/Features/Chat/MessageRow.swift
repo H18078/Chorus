@@ -17,11 +17,11 @@ struct MessageRow: View {
             if message.role == .assistant, let model = message.modelName, !model.isEmpty {
                 Text(model)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: message.role == .user ? .trailing : .leading)
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
     }
 
     @ViewBuilder
@@ -30,10 +30,10 @@ struct MessageRow: View {
             Text(message.content)
                 .font(.body)
                 .textSelection(.enabled)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
                 .background(.quaternary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .frame(maxWidth: 340, alignment: .trailing)
+                .frame(maxWidth: 336, alignment: .trailing)
         } else if message.content.isEmpty {
             if message.status == .streaming {
                 HStack(spacing: 8) {
@@ -61,7 +61,7 @@ struct MessageRow: View {
     }
 
     private var failureView: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Label("回复失败", systemImage: "exclamationmark.triangle")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.red)
@@ -79,7 +79,7 @@ struct MessageRow: View {
     }
 
     private var stoppedView: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Label("已停止生成", systemImage: "stop.circle")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -95,6 +95,6 @@ struct MessageRow: View {
             Label(title, systemImage: "arrow.clockwise")
         }
         .buttonStyle(.bordered)
-        .frame(minHeight: 44)
+        .frame(minWidth: 44, minHeight: 44)
     }
 }

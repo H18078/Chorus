@@ -16,10 +16,10 @@ struct ComposerView: View {
                     guard !isStreaming else { return }
                     onSend()
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
                 .frame(minHeight: 44)
-                .chorusGlassSurface(cornerRadius: 22, interactive: true)
+                .chorusGlassSurface(cornerRadius: 24, interactive: true)
                 .accessibilityLabel("消息输入框")
 
             actionButton

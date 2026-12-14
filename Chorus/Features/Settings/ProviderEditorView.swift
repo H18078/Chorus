@@ -94,7 +94,7 @@ struct ProviderEditorView: View {
                             removeStoredKey()
                         }
                         .font(.footnote)
-                        .frame(minHeight: 44)
+                        .frame(minWidth: 44, minHeight: 44)
                     }
                 }
             } header: {

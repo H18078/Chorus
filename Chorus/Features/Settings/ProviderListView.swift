@@ -37,6 +37,12 @@ struct ProviderListView: View {
         }
         .navigationTitle("模型服务商")
         .toolbar {
+            if !providers.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    EditButton()
+                }
+            }
+
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     isAddingProvider = true
@@ -64,17 +70,17 @@ struct ProviderListView: View {
 
 private struct ProviderRow: View {
     let provider: ProviderAccount
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 16) {
             Image(systemName: provider.kind.symbolName)
                 .font(.title3)
                 .foregroundStyle(.tint)
-                .frame(width: 32, height: 32)
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 8) {
                     Text(provider.name)
                         .font(.headline)
                     if provider.isDefault {
@@ -90,8 +96,8 @@ private struct ProviderRow: View {
 
                 Text(provider.baseURL)
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                     .truncationMode(.middle)
             }
         }
