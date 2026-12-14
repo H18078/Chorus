@@ -38,9 +38,9 @@ Xcode 会自动解析 `https://github.com/huggingface/AnyLanguageModel`。如果
 
 ## 用 GitHub Actions 构建 IPA
 
-仓库已配置 [Build IPA](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml)：
+仓库已公开，并配置 [Build IPA](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml)：
 
-- 最新通过构建（HIG 修正）：[run 49209710985](https://github.com/H18078/Chorus/actions/runs/49209710985)，commit `651888e`，耗时约 5 分 25 秒；首次构建：[run 49205658586](https://github.com/H18078/Chorus/actions/runs/49205658586)；
+- 最新通过构建（公开仓库，含 HIG 修正与后台停止生成）：[run 49212341082](https://github.com/H18078/Chorus/actions/runs/49212341082)，commit `1591993`，耗时 11 分 48 秒（macOS arm64 runner 容量导致排队/变慢）；首次构建：[run 49205658586](https://github.com/H18078/Chorus/actions/runs/49205658586)；
 - 推送到 `main` 且改动涉及 `Chorus/**`、`Chorus.xcodeproj/**` 或工作流本身时自动构建；
 - 也可以在 Actions 页面手动 **Run workflow**，选择 `Release` 或 `Debug`；
 - runner 为 `macos-26` + Xcode 26.6，先关闭 AnyLanguageModel 宏指纹校验，再以 `CODE_SIGNING_ALLOWED=NO` 构建 `iphoneos`；
