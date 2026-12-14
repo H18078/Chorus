@@ -40,7 +40,7 @@ Xcode 会自动解析 `https://github.com/huggingface/AnyLanguageModel`。如果
 
 仓库已配置 [Build IPA](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml)：
 
-- 首次构建已通过：[run 49205658586](https://github.com/H18078/Chorus/actions/runs/49205658586)，耗时约 5 分 53 秒；
+- 最新通过构建（HIG 修正）：[run 49209710985](https://github.com/H18078/Chorus/actions/runs/49209710985)，commit `651888e`，耗时约 5 分 25 秒；首次构建：[run 49205658586](https://github.com/H18078/Chorus/actions/runs/49205658586)；
 - 推送到 `main` 且改动涉及 `Chorus/**`、`Chorus.xcodeproj/**` 或工作流本身时自动构建；
 - 也可以在 Actions 页面手动 **Run workflow**，选择 `Release` 或 `Debug`；
 - runner 为 `macos-26` + Xcode 26.6，先关闭 AnyLanguageModel 宏指纹校验，再以 `CODE_SIGNING_ALLOWED=NO` 构建 `iphoneos`；
@@ -134,14 +134,17 @@ SwiftData 模型：
 ## 界面与 HIG
 
 - 导航：`NavigationStack` + 值路由；对话列表是根视图，聊天页为 push 详情；服务商编辑是 sheet。
-- 所有可点区域至少 44pt；图标按钮都有无障碍标签。
+- 所有可点区域至少 44pt；图标按钮都有无障碍标签；间距按 8pt 网格排布。
 - 字体使用系统语义样式（`.body`、`.headline`、`.caption`），跟随动态字体；颜色使用 `.primary`、`.secondary`、`.quaternary` 等语义色，自动适配深色模式。
 - 消息气泡用系统 quaternary 背景与系统圆角；没有自定义主题、品牌色或手写视觉组件。
 - Liquid Glass：
   - iOS 26+ 的底部输入区使用原生 `.glassEffect`，发送按钮使用 `.buttonStyle(.glassProminent)`；
   - iOS 18 使用系统材料作为降级，行为一致；
   - Glass 仅用于控件/工具栏层，不覆盖消息内容。
-- 使用系统 `Form`、`List`、`ContentUnavailableView`、`alert`；模型选择页使用 `.searchable`，列表删除使用系统滑动删除；不覆盖返回手势。
+- 使用系统 `Form`、`List`、`ContentUnavailableView`、`alert`；模型选择页使用 `.searchable`。
+- 列表删除使用系统滑动删除，并在工具栏提供 `EditButton` 作为非手势替代路径；不覆盖返回手势。
+- 动态字体到辅助功能字号时，对话标题/时间改为纵向排布，关键文本不截断；只保留发送、重试等必要图标尺寸，不使用固定尺寸的装饰性 SF Symbol。
+- 流式滚动的动画会检查 `accessibilityReduceMotion`；应用进入后台时停止生成，避免留下无法恢复的流式状态。
 
 ---
 
