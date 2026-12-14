@@ -9,6 +9,7 @@ struct ChatView: View {
     @State private var isShowingChatSettings = false
     @State private var isShowingProviderSettings = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     private static let bottomAnchor = "chat-bottom"
 
@@ -68,6 +69,11 @@ struct ChatView: View {
         }
         .onDisappear {
             viewModel.stop()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .background {
+                viewModel.stop()
+            }
         }
     }
 
