@@ -18,6 +18,7 @@ xcuserdata/
 # CI / local build products
 .ipa-derived-data/
 Payload/
+ci-artifact/
 *.ipa
 
 # Local validation tooling and source checkout used for research

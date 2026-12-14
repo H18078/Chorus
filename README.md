@@ -1,5 +1,7 @@
 # Chorus
 
+[![Build IPA](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml/badge.svg)](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml)
+
 一个使用 SwiftUI 与 [AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel) 构建的原生 AI 聊天应用。
 
 当前版本聚焦三件事：
@@ -21,7 +23,7 @@
 | Swift | 5 语言模式（工程设置） |
 | 依赖 | AnyLanguageModel 1.5.0，由 Xcode 自动解析 |
 
-> 本工程的代码与 `project.pbxproj` 是在 Linux 环境中生成的，并做了 Swift 语法解析、plist/project 结构检查；**没有在 Xcode/真机上编译运行过**。首次打开工程时请按 Xcode 提示完成签名与依赖解析。
+> 本工程的代码与 `project.pbxproj` 是在 Linux 环境中生成的。已通过 GitHub Actions 的 Xcode 26.6 编译（未签名 IPA）；**尚未在模拟器或真机上运行过**。首次打开工程时请按 Xcode 提示完成签名与依赖解析。
 
 ## 运行
 
@@ -31,6 +33,20 @@
 4. 首次启动没有服务商，点击右上角齿轮或空状态里的「配置服务商」。
 
 Xcode 会自动解析 `https://github.com/huggingface/AnyLanguageModel`。如果解析失败，检查网络或 File → Packages → Reset Package Caches。
+
+---
+
+## 用 GitHub Actions 构建 IPA
+
+仓库已配置 [Build IPA](https://github.com/H18078/Chorus/actions/workflows/build-ipa.yml)：
+
+- 首次构建已通过：[run 49205658586](https://github.com/H18078/Chorus/actions/runs/49205658586)，耗时约 5 分 53 秒；
+- 推送到 `main` 且改动涉及 `Chorus/**`、`Chorus.xcodeproj/**` 或工作流本身时自动构建；
+- 也可以在 Actions 页面手动 **Run workflow**，选择 `Release` 或 `Debug`；
+- runner 为 `macos-26` + Xcode 26.6，先关闭 AnyLanguageModel 宏指纹校验，再以 `CODE_SIGNING_ALLOWED=NO` 构建 `iphoneos`；
+- 产物是 **未签名** 的 `Chorus-unsigned.ipa`，在对应 run 的 **Artifacts** 中下载，保留 14 天。
+
+> 未签名 IPA 不能直接安装到普通 iPhone。可用 Sideloadly、AltStore 或自己的 Apple Developer 证书重签名后安装；如果要让 Actions 直接产出可安装/可上传 TestFlight 的 IPA，需要配置证书与 provisioning profile 的 Secrets，当前仓库没有这些私密材料。
 
 ---
 
