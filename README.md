@@ -4,11 +4,12 @@
 
 一个使用 SwiftUI 与 [AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel) 构建的原生 AI 聊天应用。
 
-当前版本聚焦三件事：
+当前版本聚焦四件事：
 
 - **流式响应**：AI 回复逐字出现，可随时停止，失败可重试。
 - **对话持久化**：基于 SwiftData 保存多段对话、消息、服务商配置；重启后恢复，并会清理中断的流式状态。
 - **BYOK + 自定义端点**：填入 OpenAI、Anthropic 或兼容厂商的 API 地址与 Key；支持自动拉取模型列表。
+- **会话管理**：长按对话可编辑标题、进入选择模式或删除；选择模式下支持全选与批量删除。
 
 界面全部使用系统原生 SwiftUI 组件、语义颜色、动态字体与 Liquid Glass（iOS 26+）；最低支持 iOS 18。
 
@@ -122,6 +123,13 @@ SwiftData 模型：
 - 若应用在流式生成中被系统终止，下次启动会把遗留的 `streaming` 消息标记为已停止，避免界面一直转圈。
 - 删除服务商时会同时删除对应的 Keychain 条目。
 
+### 会话管理
+
+- 长按对话可「编辑会话」「选择」或「删除」；也可使用工具栏「选择」进入选择模式。
+- 左滑显示「编辑」，右滑显示「删除」；所有删除都会先弹出确认，确认后级联删除消息。
+- 选择模式下点击行或用「全选 / 取消全选」批量选择，底部工具栏的「删除」一次移除所选对话。
+- 「编辑会话」目前只修改标题；服务商和模型仍在对话内的「对话设置」中修改。
+
 ### 安全与隐私
 
 - API Key 存入 Keychain，使用 `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`，不写入 SwiftData、不写入日志、不进入工程文件。
@@ -142,7 +150,7 @@ SwiftData 模型：
   - iOS 18 使用系统材料作为降级，行为一致；
   - Glass 仅用于控件/工具栏层，不覆盖消息内容。
 - 使用系统 `Form`、`List`、`ContentUnavailableView`、`alert`；模型选择页使用 `.searchable`。
-- 列表删除使用系统滑动删除，并在工具栏提供 `EditButton` 作为非手势替代路径；不覆盖返回手势。
+- 对话列表使用系统 `.contextMenu`、`.swipeActions`、`List(selection:)` 与 `EditMode`：长按菜单只是次要入口，工具栏「选择」、左右滑动和选择模式提供等价操作路径；删除使用 `.confirmationDialog` 二次确认；不覆盖返回手势。
 - 动态字体到辅助功能字号时，对话标题/时间改为纵向排布，关键文本不截断；只保留发送、重试等必要图标尺寸，不使用固定尺寸的装饰性 SF Symbol。
 - 流式滚动的动画会检查 `accessibilityReduceMotion`；应用进入后台时停止生成，避免留下无法恢复的流式状态。
 
@@ -166,7 +174,7 @@ Chorus/
 │   ├── LanguageModelFactory.swift  # AnyLanguageModel 模型构造
 │   └── ModelCatalogService.swift   # OpenAI/Anthropic 模型发现
 ├── Features/
-│   ├── Conversations/              # 列表、行、新建/删除
+│   ├── Conversations/              # 列表、行、会话标题编辑、选择与删除
 │   ├── Chat/                       # 聊天页、流式 ViewModel、输入区、消息行、设置
 │   └── Settings/                   # 服务商列表/编辑、模型选择、关于
 └── Support/

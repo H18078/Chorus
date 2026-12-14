@@ -24,6 +24,7 @@
 		D79A05D989C2446659A68439 /* ComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E2C50FE11B2B9BBF082815 /* ComposerView.swift */; };
 		0BE710EBEF655C0DD7ED40FF /* MessageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6376376FFB27410BF97D56 /* MessageRow.swift */; };
 		AC82874BEE756882A6F9B112 /* ConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC9758D016522256BCD9360 /* ConversationListView.swift */; };
+		A75399864F7054F6794E89B7 /* ConversationEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898A307717C45CEB7B7D2E4A /* ConversationEditorView.swift */; };
 		A0E878E6CB619907962DFD2B /* ConversationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED4B898AC0B2E2AB293FAC52 /* ConversationRow.swift */; };
 		8C1621DD956D6EF39888ABB0 /* ModelPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4E3F75092302FCEDED5EBE /* ModelPickerView.swift */; };
 		7976A7AEB9C2CC63DEB8012A /* ProviderEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E427E4CFABA70C9A47204998 /* ProviderEditorView.swift */; };
@@ -51,6 +52,7 @@
 		05E2C50FE11B2B9BBF082815 /* ComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ComposerView.swift"; sourceTree = "<group>"; };
 		EC6376376FFB27410BF97D56 /* MessageRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MessageRow.swift"; sourceTree = "<group>"; };
 		7CC9758D016522256BCD9360 /* ConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConversationListView.swift"; sourceTree = "<group>"; };
+		898A307717C45CEB7B7D2E4A /* ConversationEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConversationEditorView.swift"; sourceTree = "<group>"; };
 		ED4B898AC0B2E2AB293FAC52 /* ConversationRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConversationRow.swift"; sourceTree = "<group>"; };
 		2A4E3F75092302FCEDED5EBE /* ModelPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ModelPickerView.swift"; sourceTree = "<group>"; };
 		E427E4CFABA70C9A47204998 /* ProviderEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProviderEditorView.swift"; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 			isa = PBXGroup;
 			children = (
 				7CC9758D016522256BCD9360 /* ConversationListView.swift */,
+				898A307717C45CEB7B7D2E4A /* ConversationEditorView.swift */,
 				ED4B898AC0B2E2AB293FAC52 /* ConversationRow.swift */,
 			);
 			path = "Conversations";
@@ -267,6 +270,7 @@
 				D79A05D989C2446659A68439 /* ComposerView.swift in Sources */,
 				0BE710EBEF655C0DD7ED40FF /* MessageRow.swift in Sources */,
 				AC82874BEE756882A6F9B112 /* ConversationListView.swift in Sources */,
+				A75399864F7054F6794E89B7 /* ConversationEditorView.swift in Sources */,
 				A0E878E6CB619907962DFD2B /* ConversationRow.swift in Sources */,
 				8C1621DD956D6EF39888ABB0 /* ModelPickerView.swift in Sources */,
 				7976A7AEB9C2CC63DEB8012A /* ProviderEditorView.swift in Sources */,
