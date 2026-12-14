@@ -1,0 +1,101 @@
+# 手动 / main 分支自动构建未签名 IPA
+#
+# 仓库没有 Apple 签名证书，因此产物是未签名 IPA。可以用 Sideloadly、AltStore
+# 或自己的开发者证书重签名后安装；如果要直接上传 TestFlight，需要把证书和
+# provisioning profile 配置成仓库 Secrets，并改成 archive/export 流程。
+name: Build IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: 构建配置
+        type: choice
+        options: [Release, Debug]
+        default: Release
+  push:
+    branches: [main]
+    paths:
+      - 'Chorus/**'
+      - 'Chorus.xcodeproj/**'
+      - '.github/workflows/build-ipa.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      CONFIGURATION: ${{ inputs.configuration || 'Release' }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          xcodebuild -version
+
+      - name: Skip macro fingerprint validation
+        # AnyLanguageModel 1.5.0 带 Swift 宏；CI 没有 Xcode GUI，需关闭指纹校验。
+        run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
+      - name: Cache Swift packages
+        uses: actions/cache@v6
+        with:
+          path: .ipa-derived-data/SourcePackages
+          key: ipa-packages-${{ runner.os }}-xcode26.6-${{ hashFiles('Chorus.xcodeproj/project.pbxproj') }}
+          restore-keys: |
+            ipa-packages-${{ runner.os }}-xcode26.6-
+
+      - name: Build app for device without signing
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Chorus.xcodeproj \
+            -scheme Chorus \
+            -configuration "$CONFIGURATION" \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath .ipa-derived-data \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP_DIR=".ipa-derived-data/Build/Products/${CONFIGURATION}-iphoneos"
+          APP_PATH=$(find "$APP_DIR" -maxdepth 1 -name '*.app' | head -1)
+          test -n "$APP_PATH"
+          echo "App: $APP_PATH"
+          rm -rf Payload Chorus-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry Chorus-unsigned.ipa Payload
+          ls -lh Chorus-unsigned.ipa
+          python3 - <<'CHECK'
+          import zipfile
+          z = zipfile.ZipFile("Chorus-unsigned.ipa")
+          names = z.namelist()
+          assert names and all(n.startswith("Payload/") for n in names), "IPA must contain Payload/"
+          assert any(n.startswith("Payload/Chorus.app/") for n in names), "IPA must contain Chorus.app"
+          print("Payload/Chorus.app layout OK")
+          CHECK
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: Chorus-unsigned-ipa
+          path: Chorus-unsigned.ipa
+          retention-days: 14
